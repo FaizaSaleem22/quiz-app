@@ -117,9 +117,6 @@ function renderQuiz(){
         nextBtn.classList.add("btn-danger")
     }   
     
-
-    }
-}
     index++
 
 }
