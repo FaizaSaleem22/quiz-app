@@ -108,13 +108,11 @@ function renderQuiz(){
     <label class="border-bottom p-3"><input type="radio" name="option" value="${quiz[index].opt4}"> ${quiz[index].opt4}</label>
     <div class="mx-auto">
        <button class="btn btn-primary mt-4 me-5">Previous</button>
-       <button class="btn  btn-success mt-4 px-4 disabled" onclick="renderQuiz()" id="next">Next</button>
+       <button class="btn  btn-success mt-4 px-4 disabled" onclick="renderQuiz(), changeNext()" id="next">Next</button>
     </div>   
     `
-    var next = document.getElementById("next")
-    for(var i=0; i<option.length; i++){
-     if(option[i].checked){
-        next.classList.remove= "disabled"
+    
+    
 
     }
 }
@@ -122,3 +120,10 @@ function renderQuiz(){
 
 }
 renderQuiz()
+var next = document.getElementById("next")
+function changeNext(){
+    for(var i=0; i<option.length i++){
+        next
+    }
+    next.classList.remove="disabled"
+}
