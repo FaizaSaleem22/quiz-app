@@ -123,4 +123,5 @@ function renderQuiz(){
     index++
 
 }
+renderQuiz()
 
