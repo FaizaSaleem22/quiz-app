@@ -17,11 +17,11 @@ var quiz = [
     },
     {
         question: "Q3: Which HTML tag is used to create a hyperlink?",
-        opt1: "<link>",
-        opt2: "<a>",
-        opt3: "<href>",
-        opt4: "<url>",
-        ans: "<a>",
+        opt1: "link",
+        opt2: "a",
+        opt3: "href",
+        opt4: "url",
+        ans: "a",
     },
     {
         question: "Q4: Which CSS property is used to change text color?",
@@ -49,7 +49,7 @@ var quiz = [
     },
     {
         question: "Q7: How do you write a single-line comment in JavaScript?",
-        opt1: "<!-- comment -->",
+        opt1: "!-- comment --",
         opt2: "# comment",
         opt3: "// comment",
         opt4: "/* comment */",
@@ -80,3 +80,45 @@ var quiz = [
         ans: "object"
     },
 ]
+
+var index = 0
+var score = 0
+function renderQuiz(){
+    var quizContainer = document.getElementById("quizContainer")
+    var option = document.getElementsByName("option")
+    for(var i=0; i<option.length; i++){
+        // .checked will give boolean value true, on the option which has been clicked by the user. i will store the option no of true value
+        if(option[i].checked){
+            // nested if because .checked has true in it. .checked.value will not give the value of selected option because .true.value will be nothing
+            // now index number of selected option is saved in option[i] .value will give its value
+            if(option[i].value === quiz[index-1].ans ){
+                // -1 because option[i] has the value of 0index question. when user clicks next increment happens and index becomes 1. and show thw .ans of index 1
+                score++
+            }
+        }
+    }
+    if(!quiz[index]){
+        quizContainer.innerHTML=` <h1 class="text-center"> Your Score is : ${score} </h1>`
+    }
+    quizContainer.innerHTML = `
+    <p class="fs-2">${quiz[index].question}</p>
+    <label class="border-bottom p-3"><input type="radio" name="option" value="${quiz[index].opt1}"> ${quiz[index].opt1}</label>
+    <label class="border-bottom p-3"><input type="radio" name="option" value="${quiz[index].opt2}"> ${quiz[index].opt2}</label>
+    <label class="border-bottom p-3"><input type="radio" name="option" value="${quiz[index].opt3}"> ${quiz[index].opt3}</label>
+    <label class="border-bottom p-3"><input type="radio" name="option" value="${quiz[index].opt4}"> ${quiz[index].opt4}</label>
+    <div class="mx-auto">
+       <button class="btn btn-primary mt-4 me-5">Previous</button>
+       <button class="btn  btn-success mt-4 px-4 disabled" onclick="renderQuiz()" id="next">Next</button>
+    </div>   
+    `
+    var next = document.getElementById("next")
+    for(var i=0; i<option.length; i++){
+     if(option[i].checked){
+        next.classList.remove= "disabled"
+
+    }
+}
+    index++
+
+}
+renderQuiz()
