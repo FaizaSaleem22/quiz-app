@@ -111,7 +111,11 @@ function renderQuiz(){
        <button class="btn  btn-success mt-4 px-4 disabled" onclick="renderQuiz()" id="next">Next</button>
     </div>   
     `
-    
+     if(index ===quiz.length-1){
+        var nextBtn = document.getElementById("next")
+        nextBtn.innerHTML ="Submit"
+        nextBtn.classList.add("btn-danger")
+    }   
     
 
     }
